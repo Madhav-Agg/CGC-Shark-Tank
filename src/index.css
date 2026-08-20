@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-orange-1: #ff7b00;
+  --color-orange-2: #ff5000;
+  --color-ink: #050505;
+  --color-surface: #111111;
+  --color-card: #161616;
+  --color-border: rgb(255 255 255 / 0.08);
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #050505;
+  color: #e8e8e8;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(255 123 0 / 0.35);
+  color: #fff;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass {
+  background: rgb(22 22 22 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.02) inset,
+    0 24px 80px -32px rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(22px);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #ff7b00 10%, #ff5000 55%, #ffb56a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-btn {
+  box-shadow:
+    0 0 0 1px rgb(255 123 0 / 0.25),
+    0 10px 40px -12px rgb(255 80 0 / 0.75);
+}
+
+.glow-btn:hover {
+  box-shadow:
+    0 0 0 1px rgb(255 123 0 / 0.5),
+    0 16px 48px -10px rgb(255 80 0 / 0.95);
+}
